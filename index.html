@@ -1,25 +1,30 @@
 <!DOCTYPE html>
-<html lang="zh-CN" data-theme="light">
+<html lang="zh-CN" data-theme="dark">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>NCNantigravity — Android 原生 AI 工程工作站</title>
-  <meta name="description" content="NCNantigravity 是采用 Google Material 3 Expressive 打造的 Android 原生 AI 工程工作站：免 Root Ubuntu 24.04 ARM64、实时思考链与 Diff 代码审查、企业级 SSH 远程工作区与端口转发、双引擎插件与 Skill 商店。" />
-  <meta name="theme-color" content="#F8FAFD" id="theme-color-meta" />
+  <meta name="description" content="NCNantigravity 是采用 Google Material 3 Expressive 打造的 Android 原生 AI 工程工作站：免 Root Ubuntu 24.04 ARM64、实时思考链与代码 Diff、SSH 远程工作区与端口转发、双引擎插件与 Skill 商店、无障碍自动化。" />
+  <meta name="theme-color" content="#070A12" id="theme-color-meta" />
   <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Noto+Sans+SC:wght@400;500;600;700;900&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./styles.css" />
 </head>
 <body>
-  <!-- Scroll Progress Hairline -->
+  <!-- Custom Gravitational Cursor Halo (Desktop Fine Pointer) -->
+  <div class="cursor-halo" id="cursorHalo" aria-hidden="true"></div>
+
+  <!-- Top Scroll Progress Spectrum Hairline -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
-  <!-- Ambient WebGL-style Fluid Aurora Canvas -->
-  <canvas id="auroraCanvas" class="aurora-canvas" aria-hidden="true"></canvas>
+  <!-- Background Layered Visual Engines: WebGL GLSL Aurora + Anti-Gravity Particles + Subtle Grid -->
+  <canvas id="webglAurora" class="webgl-aurora" aria-hidden="true"></canvas>
+  <canvas id="particleField" class="particle-field" aria-hidden="true"></canvas>
+  <div class="ambient-grid" aria-hidden="true"></div>
 
-  <!-- Floating Material 3 Expressive Top Navigation -->
+  <!-- Floating Material 3 Expressive Navigation Pill -->
   <header class="site-header" id="siteHeader">
     <nav class="nav-pill" aria-label="主导航">
       <a href="#top" class="brand">
@@ -32,14 +37,16 @@
       </a>
 
       <div class="nav-links" role="menubar">
-        <a href="#studio" class="nav-link" role="menuitem">交互体验</a>
+        <a href="#studio" class="nav-link" role="menuitem">真机交互</a>
+        <a href="#architecture" class="nav-link" role="menuitem">系统架构</a>
         <a href="#capabilities" class="nav-link" role="menuitem">核心能力</a>
-        <a href="#playground" class="nav-link" role="menuitem">终端演练</a>
-        <a href="#download" class="nav-link" role="menuitem">下载与校验</a>
+        <a href="#playground" class="nav-link" role="menuitem">实机指令</a>
+        <a href="#timeline" class="nav-link" role="menuitem">演进历程</a>
+        <a href="#download" class="nav-link" role="menuitem">下载</a>
       </div>
 
       <div class="nav-actions">
-        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换浅色或深色主题" title="切换主题">
+        <button class="icon-btn" id="themeToggle" type="button" aria-label="切换深色或浅色主题" title="切换主题 (暗夜 / 瓷白)">
           <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
             <circle cx="12" cy="12" r="4"></circle>
             <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
@@ -61,26 +68,32 @@
   </header>
 
   <main id="top">
-    <!-- HERO SECTION -->
+    <!-- ====================================================================
+         1. CINEMATIC HERO WITH 3D DRAGGABLE ANTIGRAVITY ORB
+         ==================================================================== -->
     <section class="hero section">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <div class="eyebrow reveal" data-delay="0">
-            <span class="pulse-dot"></span>
-            <span>Material 3 Expressive · Android 原生 AI 工作站</span>
+          <div class="conic-pill reveal" data-delay="0">
+            <span class="conic-pill-inner">
+              <span class="pulse-dot"></span>
+              <span>Google Material 3 Expressive · Android 原生 AI 工程工作站</span>
+              <span class="pill-ver">v0.2.71</span>
+            </span>
           </div>
 
-          <h1 class="hero-title reveal" data-delay="80">
-            把完整的 AI 工程工作站<br />
-            <span class="gradient-text">轻盈装进掌心。</span>
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner" style="--d:60ms">打破桌面边界，</span></span>
+            <span class="line-mask"><span class="line-inner" style="--d:160ms">把 <span class="gradient-text">AI 工程工作站</span></span></span>
+            <span class="line-mask"><span class="line-inner" style="--d:260ms">轻盈装进掌心。</span></span>
           </h1>
 
-          <p class="hero-subtitle reveal" data-delay="160">
-            无需 Root 即可在手机上运行 <strong>Ubuntu 24.04 ARM64</strong>、可视化追踪 AI 实时思考链与代码 Diff、一键驾驭 <strong>SSH 远程工作区与端口转发</strong>，并原生共享双引擎插件与 Skill 商店。
+          <p class="hero-subtitle reveal" data-delay="260">
+            基于 Kotlin 2.0 &amp; Jetpack Compose 原生锻造。免 Root 内置 <strong>Ubuntu 24.04 ARM64</strong>、实时流式思考链与行级 Diff 代码审查、断线无感重连的 <strong>SSH 远程工作区与端口转发</strong>，以及双引擎 Skill 商店与跨应用无障碍自动化。
           </p>
 
-          <div class="hero-cta reveal" data-delay="240">
-            <a class="btn btn-primary btn-lg download-trigger magnetic" href="https://pan.baidu.com/s/16JRCOHpzdLuCRM0s9eQgWQ?pwd=12q9" target="_blank" rel="noopener noreferrer">
+          <div class="hero-cta reveal" data-delay="340">
+            <a class="btn btn-primary btn-glow btn-lg download-trigger magnetic" href="https://pan.baidu.com/s/16JRCOHpzdLuCRM0s9eQgWQ?pwd=12q9" target="_blank" rel="noopener noreferrer">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                 <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                 <polyline points="7 10 12 15 17 10"/>
@@ -90,117 +103,55 @@
               <span class="btn-meta">提取码 12q9</span>
             </a>
 
-            <a class="btn btn-tonal btn-lg magnetic" href="#studio">
+            <a class="btn btn-glass btn-lg magnetic" href="#studio">
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
                 <polygon points="5 3 19 12 5 21 5 3"></polygon>
               </svg>
-              <span>交互式真机演示</span>
+              <span>把玩 6 屏真机 UI</span>
             </a>
           </div>
 
-          <div class="hero-metrics reveal" data-delay="320">
-            <div class="metric-item">
-              <span class="metric-value">Ubuntu 24.04</span>
-              <span class="metric-label">免 Root PRoot ARM64</span>
-            </div>
-            <div class="metric-divider"></div>
-            <div class="metric-item">
-              <span class="metric-value">10+ 自主工具</span>
-              <span class="metric-label">官方 CLI + 第三方 API</span>
-            </div>
-            <div class="metric-divider"></div>
-            <div class="metric-item">
-              <span class="metric-value">全异形屏适配</span>
-              <span class="metric-label">折叠屏 / 平板 / 大字号</span>
-            </div>
+          <div class="hero-trust reveal" data-delay="420">
+            <span class="trust-chip">✓ 官方签名可覆盖升级</span>
+            <span class="trust-chip">✓ 支持 Gemini ACP &amp; 外部 API</span>
+            <span class="trust-chip">✓ 郑壹鸣 开发设计</span>
           </div>
         </div>
 
-        <!-- Hero 3D Interactive Stage -->
-        <div class="hero-visual reveal" data-delay="200">
-          <div class="hero-stage" id="heroStage">
-            <div class="stage-glow"></div>
+        <!-- Right 3D Orbital Gravitational Stage -->
+        <div class="hero-visual reveal" data-delay="220">
+          <div class="orbital-stage" id="heroStage">
+            <div class="orbital-ring ring-1"></div>
+            <div class="orbital-ring ring-2"></div>
 
-            <!-- Floating Material 3 Status Pill Cards around Device -->
-            <div class="float-card float-card-top" data-depth="18">
-              <span class="float-dot green"></span>
+            <!-- Interactive 3D Fibonacci Lattice Canvas (Draggable!) -->
+            <div class="orb-canvas-wrap" data-depth="12">
+              <canvas id="orbCanvas" class="orb-canvas" aria-label="可拖拽旋转的 3D Antigravity 能量球"></canvas>
+              <div class="orb-drag-hint">✦ 拖拽旋转 3D 引力场</div>
+            </div>
+
+            <!-- Floating Live Telemetry Cards -->
+            <div class="holo-pill hp-1" data-depth="24">
+              <span class="hp-dot green"></span>
               <div>
-                <div class="float-title">Ubuntu 24.04 ARM64 已就绪</div>
-                <div class="float-sub">Node v22 · Git 2.43 · agy CLI</div>
+                <div class="hp-title">Ubuntu 24.04 ARM64</div>
+                <div class="hp-sub">PRoot · Node 22 · Git · Bash</div>
               </div>
             </div>
 
-            <div class="float-card float-card-bottom" data-depth="24">
-              <span class="float-icon blue">
-                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="4 17 10 11 4 5"/><line x1="12" y1="19" x2="20" y2="19"/></svg>
-              </span>
+            <div class="holo-pill hp-2" data-depth="20">
+              <span class="hp-icon blue">⌘</span>
               <div>
-                <div class="float-title">SSH 隧道转发中</div>
-                <div class="float-sub">127.0.0.1:5173 → 远端 :5173</div>
+                <div class="hp-title">SSH 隧道转发中</div>
+                <div class="hp-sub">127.0.0.1:5173 → :5173</div>
               </div>
             </div>
 
-            <!-- Hero Compact Preview Card -->
-            <div class="hero-device-card" data-depth="10">
-              <div class="hd-statusbar">
-                <span>12:48</span>
-                <span class="hd-camera"></span>
-                <span>5G · 98%</span>
-              </div>
-              <div class="hd-topbar">
-                <span class="orb-badge orb-sm">
-                  <span class="orb-core"></span>
-                  <span class="orb-spark"></span>
-                </span>
-                <span class="hd-brand">Antigravity</span>
-                <span class="hd-login-pill">
-                  <span class="check-dot"></span>
-                  Gemini 已登录
-                </span>
-              </div>
-              <div class="hd-agent-card">
-                <div class="hd-agent-head">
-                  <span class="status-pill live"><span class="live-dot"></span>实况推理中</span>
-                  <span class="hd-ws">prod-arm64 · SSH</span>
-                </div>
-                <div class="hd-agent-title">优化响应式顶栏并验证签名构建</div>
-                <div class="hd-stream-box">
-                  <div class="hd-step done">✓ read_file · HomeScreen.kt</div>
-                  <div class="hd-step done">✓ edit_file · +18 / -4 行 Diff</div>
-                  <div class="hd-step running">
-                    <span class="spinner-xs"></span>
-                    run_command · :app:assembleRelease
-                  </div>
-                </div>
-              </div>
-              <div class="hd-quota-card">
-                <div class="hd-quota-row">
-                  <span>Gemini 2.5 Pro 配额</span>
-                  <span class="mono-num">94% 可用</span>
-                </div>
-                <div class="quota-track"><div class="quota-fill" style="width:94%"></div></div>
-                <div class="hd-quota-row" style="margin-top:8px">
-                  <span>Claude / DeepSeek 外部引擎</span>
-                  <span class="mono-num accent">SSE 实时流</span>
-                </div>
-              </div>
-              <div class="hd-bento-mini">
-                <div class="mini-tile">
-                  <span class="mini-ic">⚡</span>
-                  <span>无障碍任务</span>
-                </div>
-                <div class="mini-tile">
-                  <span class="mini-ic">🔐</span>
-                  <span>SSH 工作区</span>
-                </div>
-                <div class="mini-tile">
-                  <span class="mini-ic">🧩</span>
-                  <span>Skill 商店</span>
-                </div>
-                <div class="mini-tile">
-                  <span class="mini-ic">⌘</span>
-                  <span>动态终端</span>
-                </div>
+            <div class="holo-pill hp-3" data-depth="28">
+              <span class="hp-icon indigo">✦</span>
+              <div>
+                <div class="hp-title">Gemini 2.5 Pro · 94%</div>
+                <div class="hp-sub">SSE 实时思考链 + Diff</div>
               </div>
             </div>
           </div>
@@ -208,98 +159,139 @@
       </div>
     </section>
 
-    <!-- INTERACTIVE PHONE STUDIO -->
+    <!-- ====================================================================
+         2. INFINITE DUAL-TRACK TECH MARQUEE & LIVE TELEMETRY COUNTERS
+         ==================================================================== -->
+    <section class="marquee-band" aria-label="核心技术栈滚动展示">
+      <div class="marquee-track">
+        <div class="marquee-row">
+          <span>Kotlin 2.0.20</span><span>Jetpack Compose</span><span>Material 3 Expressive</span><span>PRoot Ubuntu 24.04 ARM64</span><span>Gemini Official ACP</span><span>DeepSeek / Claude / OpenAI SSE</span><span>AutoFitSingleLineText</span><span>OpenSSH RSA-2048 KeyGen</span><span>SFTP Recursive Engine</span><span>Local Port Forwarding</span><span>Dynamic PTY Resize</span><span>Accessibility UI Automator</span>
+          <span>Kotlin 2.0.20</span><span>Jetpack Compose</span><span>Material 3 Expressive</span><span>PRoot Ubuntu 24.04 ARM64</span><span>Gemini Official ACP</span><span>DeepSeek / Claude / OpenAI SSE</span><span>AutoFitSingleLineText</span><span>OpenSSH RSA-2048 KeyGen</span><span>SFTP Recursive Engine</span><span>Local Port Forwarding</span><span>Dynamic PTY Resize</span><span>Accessibility UI Automator</span>
+        </div>
+      </div>
+    </section>
+
+    <section class="telemetry-strip">
+      <div class="container">
+        <div class="telemetry-grid reveal">
+          <div class="tele-card">
+            <div class="tele-num"><span class="count-up" data-target="10">0</span><span class="tele-unit">+</span></div>
+            <div class="tele-label">自主智能体工具</div>
+            <div class="tele-sub">文件 / 搜索 / 命令 / 网络 / 无障碍</div>
+          </div>
+          <div class="tele-card">
+            <div class="tele-num"><span class="count-up" data-target="24" data-suffix=".04">0</span></div>
+            <div class="tele-label">内置 Ubuntu LTS</div>
+            <div class="tele-sub">免 Root PRoot 完整 ARM64 工具链</div>
+          </div>
+          <div class="tele-card">
+            <div class="tele-num"><span class="count-up" data-target="2048">0</span><span class="tele-unit">bit</span></div>
+            <div class="tele-label">本机 SSH 密钥生成</div>
+            <div class="tele-sub">一键导出 OpenSSH 公钥 &amp; 断线重连</div>
+          </div>
+          <div class="tele-card">
+            <div class="tele-num"><span class="count-up" data-target="120">0</span><span class="tele-unit">Hz</span></div>
+            <div class="tele-label">弹簧物理微交互</div>
+            <div class="tele-sub">全异形屏 / 折叠屏 / 大字号零折行</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         3. 6-SCREEN INTERACTIVE PIXEL / FOLDABLE UI STUDIO
+         ==================================================================== -->
     <section class="studio section" id="studio">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">INTERACTIVE UI SHOWCASE</span>
-          <h2 class="section-title">不止于截图，直接在网页里<span class="gradient-text">亲手把玩真机 UI</span></h2>
-          <p class="section-desc">点击左侧模块或直接操作右侧手机界面——体验实时思考链展开、SSH 密钥一键生成、Skill 商店热开关，以及折叠屏 / 超窄外屏自适应变形。</p>
+          <span class="section-kicker">INTERACTIVE DEVICE SANDBOX</span>
+          <h2 class="section-title">6 大真机界面，就在网页里<span class="gradient-text">零距离亲手操控</span></h2>
+          <p class="section-desc">不止是静态样机——你可以在右侧手机里重播流式思考链、敲真实命令、生成 RSA-2048 密钥、扫描无障碍控件树，并实时切换折叠屏外屏与展开态平板！</p>
         </div>
 
         <div class="studio-layout">
-          <!-- Left Interactive Feature Selector -->
-          <div class="studio-nav reveal" role="tablist" aria-label="功能演示切换">
+          <!-- Left 6 Interactive Tabs -->
+          <div class="studio-nav reveal" role="tablist" aria-label="真机演示模块">
             <button class="studio-tab active" role="tab" aria-selected="true" data-screen="home">
               <span class="tab-index">01</span>
               <div class="tab-body">
-                <h3>首页仪表盘与实时配额</h3>
-                <p>原生解析 <code>agy usage --json</code> 实时配额、自适应单行顶栏与高帧率 Material 3 Bento 工具磁贴。</p>
+                <h3>首页仪表盘 &amp; 实时配额</h3>
+                <p>精准解析 <code>agy usage --json</code> 配额桶、<code>AutoFitSingleLineText</code> 单行防折行顶栏与响应式 Bento 网格。</p>
               </div>
             </button>
 
             <button class="studio-tab" role="tab" aria-selected="false" data-screen="agent">
               <span class="tab-index">02</span>
               <div class="tab-body">
-                <h3>实况思考链与代码 Diff 审查</h3>
-                <p>官方 ACP 与第三方 API 统一流式呈现 Chain-of-Thought 推理过程、工具执行轨迹与红绿行级代码 Diff。</p>
+                <h3>实况思考链 &amp; 红绿代码 Diff</h3>
+                <p>官方 ACP 与第三方 API 统一可视化 Chain-of-Thought 推理轨迹、耗时统计、工具状态与行级 Diff 对比。</p>
               </div>
             </button>
 
             <button class="studio-tab" role="tab" aria-selected="false" data-screen="ssh">
               <span class="tab-index">03</span>
               <div class="tab-body">
-                <h3>SSH 远程工作区与端口转发</h3>
-                <p>断线无感自动重连、本机生成 RSA-2048 密钥、SFTP 目录关联与一键本地端口转发直连预览。</p>
+                <h3>SSH 远程工作区 &amp; 交互终端</h3>
+                <p>断线无感自动重连、一键生成 RSA-2048 密钥、本地端口转发预览，并在手机终端里直接敲命令试玩！</p>
               </div>
             </button>
 
             <button class="studio-tab" role="tab" aria-selected="false" data-screen="store">
               <span class="tab-index">04</span>
               <div class="tab-body">
-                <h3>插件与 Skill 双引擎商店</h3>
-                <p>官方 CLI 与外部大模型原生共享 SKILL.md 能力包，支持自建工作流与 DSH 插件市场一键挂载。</p>
+                <h3>双引擎插件 &amp; Skill 商店</h3>
+                <p>官方 CLI 与外部大模型原生共享能力包，支持热开关启停、DSH 插件市场与 <code>SKILL.md</code> 实时预览。</p>
               </div>
             </button>
 
             <button class="studio-tab" role="tab" aria-selected="false" data-screen="adaptive">
               <span class="tab-index">05</span>
               <div class="tab-body">
-                <h3>无障碍自动化与异形屏自适应</h3>
-                <p>全盘权限 + 屏幕控件树自动化引擎；支持点击切换超窄折叠外屏、直板机与展开态平板实时变形！</p>
+                <h3>无障碍自动化 &amp; 安全护栏</h3>
+                <p>点击演示实时扫描 Android 前台控件树坐标，并体验面对密码/验证界面时的自动安全风控拦截。</p>
+              </div>
+            </button>
+
+            <button class="studio-tab" role="tab" aria-selected="false" data-screen="about">
+              <span class="tab-index">06</span>
+              <div class="tab-body">
+                <h3>高阶权限中心 &amp; 作者签名卡</h3>
+                <p>1:1 还原 App 设置页内的全盘存储/悬浮窗/无障碍权限总控台与「郑壹鸣 · 开发设计」专属致敬卡片。</p>
               </div>
             </button>
           </div>
 
-          <!-- Right Interactive Device Frame -->
+          <!-- Right Interactive Titanium Device Frame -->
           <div class="studio-stage reveal" data-delay="120">
-            <!-- Form-factor switcher toolbar -->
-            <div class="formfactor-bar" aria-label="设备形态切换">
-              <span class="ff-label">屏幕形态实时测试：</span>
+            <div class="formfactor-bar" aria-label="屏幕形态实时切换">
+              <span class="ff-label">✦ 屏幕形态实时变形：</span>
               <div class="segmented" id="formFactorControl">
                 <span class="segmented-thumb" id="ffThumb"></span>
                 <button type="button" class="seg-btn" data-ff="narrow">折叠外屏 320dp</button>
-                <button type="button" class="seg-btn active" data-ff="phone">标准手机 390dp</button>
+                <button type="button" class="seg-btn active" data-ff="phone">标准直板 390dp</button>
                 <button type="button" class="seg-btn" data-ff="fold">折叠展开 680dp</button>
               </div>
             </div>
 
             <div class="phone-shell ff-phone" id="phoneShell">
               <div class="phone-bezel">
+                <div class="phone-sheen" aria-hidden="true"></div>
                 <div class="phone-statusbar">
-                  <span class="ps-time">12:48</span>
-                  <span class="ps-cutout" title="挖孔安全区自动避让"></span>
-                  <span class="ps-icons">Wi-Fi · 5G · 96%</span>
+                  <span class="ps-time">13:20</span>
+                  <span class="ps-cutout" title="safeDrawing 挖孔安全区"></span>
+                  <span class="ps-icons">5G · Wi-Fi · 98%</span>
                 </div>
 
                 <div class="phone-body-wrap">
-                  <!-- Adaptive NavigationRail (visible in fold/tablet mode!) -->
+                  <!-- Adaptive NavigationRail (Foldable / Tablet Mode) -->
                   <aside class="phone-rail" aria-label="展开态侧边导航">
-                    <button class="rail-item active" data-goto="home" title="首页">
-                      <span class="rail-pill">⌂</span><span>首页</span>
-                    </button>
-                    <button class="rail-item" data-goto="agent" title="智能体">
-                      <span class="rail-pill">✦</span><span>智能体</span>
-                    </button>
-                    <button class="rail-item" data-goto="ssh" title="工作区">
-                      <span class="rail-pill">⌘</span><span>工作区</span>
-                    </button>
-                    <button class="rail-item" data-goto="store" title="商店">
-                      <span class="rail-pill">◈</span><span>商店</span>
-                    </button>
+                    <button class="rail-item active" data-goto="home"><span class="rail-pill">⌂</span><span>首页</span></button>
+                    <button class="rail-item" data-goto="agent"><span class="rail-pill">✦</span><span>智能体</span></button>
+                    <button class="rail-item" data-goto="ssh"><span class="rail-pill">⌘</span><span>SSH</span></button>
+                    <button class="rail-item" data-goto="store"><span class="rail-pill">◈</span><span>商店</span></button>
+                    <button class="rail-item" data-goto="about"><span class="rail-pill">⚙</span><span>设置</span></button>
                   </aside>
 
-                  <!-- Dynamic Screen Viewport -->
                   <div class="phone-viewport" id="phoneViewport">
                     <!-- SCREEN 1: HOME -->
                     <div class="app-screen active" data-screen-panel="home">
@@ -317,8 +309,8 @@
                           <span class="status-pill live"><span class="live-dot"></span>就绪</span>
                           <span class="m3-caption">workspace · NCNantigravity</span>
                         </div>
-                        <div class="m3-card-title">继续上次工程对话</div>
-                        <div class="m3-card-sub">已完成 v0.2.71 自适应布局与 SSH 端口转发验证</div>
+                        <div class="m3-card-title">继续上次 AI 工程会话</div>
+                        <div class="m3-card-sub">v0.2.71 自适应顶栏、SSH 自动重连与动态 PTY 已通过验证</div>
                         <div class="m3-btn-row">
                           <button type="button" class="m3-btn-filled" data-goto="agent">进入智能体</button>
                           <button type="button" class="m3-btn-tonal" data-goto="ssh">SSH 终端</button>
@@ -335,52 +327,40 @@
                           <div class="quota-track"><div class="quota-fill" style="width:94%"></div></div>
                         </div>
                         <div class="m3-quota-item">
-                          <div class="m3-row-between"><span>Gemini Flash</span><span class="mono-num">99%</span></div>
+                          <div class="m3-row-between"><span>Gemini 2.5 Flash</span><span class="mono-num">99%</span></div>
                           <div class="quota-track"><div class="quota-fill green" style="width:99%"></div></div>
                         </div>
                       </div>
 
-                      <div class="m3-bento-grid" id="demoBentoGrid">
-                        <button type="button" class="m3-tile" data-goto="adaptive">
-                          <span class="tile-ic">♿</span>
-                          <div><strong>无障碍任务</strong><span>屏幕自动化</span></div>
-                        </button>
-                        <button type="button" class="m3-tile" data-goto="ssh">
-                          <span class="tile-ic">🛰️</span>
-                          <div><strong>SSH 工作区</strong><span>远程与转发</span></div>
-                        </button>
-                        <button type="button" class="m3-tile" data-goto="store">
-                          <span class="tile-ic">🧩</span>
-                          <div><strong>Skill 商店</strong><span>双引擎共享</span></div>
-                        </button>
-                        <button type="button" class="m3-tile" data-goto="agent">
-                          <span class="tile-ic">🔍</span>
-                          <div><strong>代码审查</strong><span>Diff 对比</span></div>
-                        </button>
+                      <div class="m3-bento-grid">
+                        <button type="button" class="m3-tile" data-goto="adaptive"><span class="tile-ic">♿</span><div><strong>无障碍任务</strong><span>跨应用自动化</span></div></button>
+                        <button type="button" class="m3-tile" data-goto="ssh"><span class="tile-ic">🛰️</span><div><strong>SSH 工作区</strong><span>密钥与转发</span></div></button>
+                        <button type="button" class="m3-tile" data-goto="store"><span class="tile-ic">🧩</span><div><strong>Skill 商店</strong><span>双引擎共享</span></div></button>
+                        <button type="button" class="m3-tile" data-goto="about"><span class="tile-ic">✨</span><div><strong>关于与权限</strong><span>郑壹鸣设计</span></div></button>
                       </div>
                     </div>
 
-                    <!-- SCREEN 2: AGENT THOUGHTS & DIFF -->
+                    <!-- SCREEN 2: AGENT COT & DIFF -->
                     <div class="app-screen" data-screen-panel="agent">
                       <div class="m3-topbar">
                         <div>
                           <div class="m3-screen-title">智能体实况对话</div>
-                          <div class="m3-caption">DeepSeek-R1 / Gemini · 10 工具已武装</div>
+                          <div class="m3-caption">Gemini ACP / DeepSeek-R1 · 10 工具就绪</div>
                         </div>
                         <button type="button" class="m3-chip-action" id="replayAgentBtn">↻ 重播流式推理</button>
                       </div>
 
-                      <div class="chat-bubble user">帮我修复 HomeScreen 窄屏标题换行问题，并输出代码 Diff。</div>
+                      <div class="chat-bubble user">修复 HomeScreen 窄屏标题单字换行，并同步升级 SSH 远端 ~ 路径展开。</div>
 
                       <div class="cot-card" id="cotCard">
                         <button type="button" class="cot-head" id="cotToggle">
                           <span class="cot-spark">✦</span>
-                          <span id="cotStatusText">已完成思考与 3 项工具调用 (1.4s)</span>
+                          <span id="cotStatusText">已完成深度思考与 3 次工具调用 (1.4s)</span>
                           <span class="cot-chevron">▾</span>
                         </button>
-                        <div class="cot-body" id="cotBody">
-                          <p class="cot-thought" id="cotThought">检测到 340dp 窄屏与 1.3x 字体缩放下，"Antigravity" 位于 weight(1f) 内未禁用 softWrap，末尾字符被挤入第二行。改用 AutoFitSingleLineText 并在紧凑宽度将登录胶囊缩为“已登录”。</p>
-                          <div class="cot-tools">
+                        <div class="cot-body">
+                          <p class="cot-thought" id="cotThought">1. 在 320dp 折叠外屏或 1.3x 系统字体下，Antigravity 标题因允许 softWrap 导致末尾字母 y 折行。改为 AutoFitSingleLineText 并在紧凑宽度自动缩字。\n2. SshWorkspaceFs.resolveRemote() 未展开 ~，改由 SshManager.resolveRemotePath() 统一解析 $HOME。</p>
+                          <div class="cot-tools" id="cotTools">
                             <span class="tool-chip ok">✓ read_file HomeScreen.kt</span>
                             <span class="tool-chip ok">✓ edit_file AdaptiveLayout.kt</span>
                             <span class="tool-chip ok">✓ run_command testDebugUnitTest</span>
@@ -390,8 +370,8 @@
 
                       <div class="diff-card">
                         <div class="diff-head">
-                          <span>HomeScreen.kt</span>
-                          <span class="diff-stat"><em class="add">+12</em> <em class="del">-3</em></span>
+                          <span>HomeScreen.kt · AdaptiveLayout.kt</span>
+                          <span class="diff-stat"><em class="add">+18</em> <em class="del">-4</em></span>
                         </div>
                         <pre class="diff-code"><span class="d-del">- Text("Antigravity", style = headlineSmall)</span>
 <span class="d-add">+ AutoFitSingleLineText(</span>
@@ -402,21 +382,21 @@
                       </div>
                     </div>
 
-                    <!-- SCREEN 3: SSH REMOTE & TUNNEL -->
+                    <!-- SCREEN 3: SSH + REAL INTERACTIVE MINI TERMINAL -->
                     <div class="app-screen" data-screen-panel="ssh">
                       <div class="m3-topbar">
                         <div>
                           <div class="m3-screen-title">SSH 远程工作区</div>
-                          <div class="m3-caption">断线自动重连 · SFTP · 端口转发</div>
+                          <div class="m3-caption">自动重连 · SFTP · 端口转发 · 动态 PTY</div>
                         </div>
-                        <span class="m3-tag-green">● 已连接</span>
+                        <span class="m3-tag-green">● 18ms</span>
                       </div>
 
                       <div class="m3-surface-card">
                         <div class="m3-row-between">
                           <div>
                             <div class="m3-label-strong">ubuntu@prod-arm64.dev:2222</div>
-                            <div class="m3-caption">SHA256:9fA4...k82P · 延迟 18ms</div>
+                            <div class="m3-caption">SHA256:9fA4...k82P · Non-22 独立指纹</div>
                           </div>
                           <button type="button" class="m3-chip-action" id="genSshKeyBtn">生成密钥</button>
                         </div>
@@ -427,7 +407,7 @@
 
                       <div class="m3-surface-card">
                         <div class="m3-row-between">
-                          <span class="m3-label-strong">活跃本地端口转发</span>
+                          <span class="m3-label-strong">本地端口转发隧道</span>
                           <button type="button" class="m3-chip-action" id="addTunnelBtn">+ 转发 :8080</button>
                         </div>
                         <div class="tunnel-list" id="tunnelList">
@@ -435,32 +415,33 @@
                             <span class="mono-num">127.0.0.1:5173 → :5173</span>
                             <span class="m3-tag-blue">内置预览</span>
                           </div>
-                          <div class="tunnel-row">
-                            <span class="mono-num">127.0.0.1:3000 → :3000</span>
-                            <span class="m3-tag-blue">API 调试</span>
-                          </div>
                         </div>
                       </div>
 
                       <div class="mini-term">
                         <div class="mini-term-bar">
-                          <span>SSH PTY · 92×28</span>
-                          <span class="term-live">运行中</span>
+                          <span id="ptyDimLabel">SSH PTY · 88×28</span>
+                          <span class="term-live">可交互输入</span>
                         </div>
                         <div class="mini-term-body" id="miniTermBody">
-                          <div><span class="t-prompt">ubuntu@arm64:~/app$</span> git status -sb</div>
-                          <div class="t-out">## main...origin/main</div>
-                          <div class="t-ok">✓ 远程工作区与 ~ 路径已自动同步</div>
+                          <div><span class="t-prompt">ubuntu@arm64:~$</span> uname -srm</div>
+                          <div class="t-out">Linux 6.6.14 aarch64 · Ubuntu 24.04</div>
+                          <div class="t-ok">✓ 试试在下方输入 help / ls / neofetch</div>
                         </div>
+                        <form class="mini-term-form" id="miniTermForm">
+                          <span class="t-prompt">$</span>
+                          <input type="text" id="miniTermInput" placeholder="输入 help / ls / neofetch…" autocomplete="off" />
+                          <button type="submit">↵</button>
+                        </form>
                       </div>
                     </div>
 
-                    <!-- SCREEN 4: EXTENSION & SKILL STORE -->
+                    <!-- SCREEN 4: SKILL STORE + SKILL.MD PREVIEW -->
                     <div class="app-screen" data-screen-panel="store">
                       <div class="m3-topbar">
                         <div>
                           <div class="m3-screen-title">插件与 Skill 商店</div>
-                          <div class="m3-caption">官方 CLI 与第三方 API 原生共享</div>
+                          <div class="m3-caption">官方 CLI 与第三方 API 双引擎共享</div>
                         </div>
                         <span class="m3-tag-blue" id="enabledSkillCount">已启用 3</span>
                       </div>
@@ -469,27 +450,24 @@
                         <label class="skill-card">
                           <div>
                             <div class="m3-label-strong">Android 深度代码审计</div>
-                            <div class="m3-caption">静态分析 Compose 重组与内存泄漏</div>
+                            <div class="m3-caption">Compose 重组、内存泄漏与架构检查</div>
                           </div>
                           <input type="checkbox" class="m3-switch" checked />
                         </label>
-
                         <label class="skill-card">
                           <div>
                             <div class="m3-label-strong">无障碍跨应用自动化</div>
-                            <div class="m3-caption">控件树解析 + 坐标点击与安全拦截</div>
+                            <div class="m3-caption">屏幕控件树解析 + 手势坐标执行</div>
                           </div>
                           <input type="checkbox" class="m3-switch" checked />
                         </label>
-
                         <label class="skill-card">
                           <div>
                             <div class="m3-label-strong">SSH 远端运维专家</div>
-                            <div class="m3-caption">Docker / Systemd / 日志诊断工作流</div>
+                            <div class="m3-caption">Docker / Systemd / 端口转发诊断</div>
                           </div>
                           <input type="checkbox" class="m3-switch" checked />
                         </label>
-
                         <label class="skill-card">
                           <div>
                             <div class="m3-label-strong">DSH 插件市场桥接</div>
@@ -498,44 +476,91 @@
                           <input type="checkbox" class="m3-switch" />
                         </label>
                       </div>
+
+                      <div class="m3-surface-card">
+                        <div class="m3-row-between">
+                          <span class="m3-label-strong">自建 SKILL.md 注入规范</span>
+                          <span class="m3-tag-green">热加载</span>
+                        </div>
+                        <pre class="skill-md-code">---
+name: ssh-deploy-guard
+engine: [agy-acp, external-sse]
+---
+执行远程发布前先校验 git status 与端口占用。</pre>
+                      </div>
                     </div>
 
-                    <!-- SCREEN 5: ACCESSIBILITY & ADAPTIVE -->
+                    <!-- SCREEN 5: ACCESSIBILITY & ADAPTIVE ENGINE -->
                     <div class="app-screen" data-screen-panel="adaptive">
                       <div class="m3-topbar">
                         <div>
                           <div class="m3-screen-title">无障碍与异形屏引擎</div>
-                          <div class="m3-caption">试着点上方切换 320dp / 680dp 形态</div>
+                          <div class="m3-caption">实时控件树解析 + 严格安全拦截</div>
                         </div>
+                        <span class="m3-tag-green">已启用</span>
                       </div>
 
-                      <div class="m3-hero-card">
-                        <div class="m3-row-between">
-                          <span class="m3-label-strong">无障碍自动化服务</span>
-                          <span class="m3-tag-green">运行中</span>
-                        </div>
-                        <div class="m3-card-sub">支持读取当前屏幕控件树、精准点击/输入/滑动，并内置密码框与敏感验证自动安全拦截护栏。</div>
+                      <div class="m3-btn-row">
+                        <button type="button" class="m3-btn-filled" id="scanA11yBtn">🔍 扫描前台控件树</button>
+                        <button type="button" class="m3-btn-tonal" id="testGuardBtn">🛡️ 测试密码拦截</button>
+                      </div>
+
+                      <div class="a11y-console" id="a11yConsole">
+                        <div class="a11y-line dim">点击上方按钮模拟 accessibility_inspect / 安全护栏</div>
+                        <div class="a11y-line ok">[Node #01] TextView "系统设置" bounds=(48,180,320,244)</div>
+                        <div class="a11y-line ok">[Node #02] Button "关于手机" clickable=true (48,420,960,540)</div>
                       </div>
 
                       <div class="m3-surface-card">
-                        <div class="m3-label-strong" style="margin-bottom:8px">当前模拟屏幕参数</div>
+                        <div class="m3-label-strong">当前模拟屏幕自适应状态</div>
                         <div class="adaptive-readout" id="adaptiveReadout">
-                          <div><span>逻辑宽度</span><strong class="mono-num">390 dp</strong></div>
+                          <div><span>逻辑宽度</span><strong>390 dp · 标准</strong></div>
                           <div><span>导航形态</span><strong>底部 NavigationBar</strong></div>
                           <div><span>网格列数</span><strong>2 列 Bento</strong></div>
-                          <div><span>单行标题</span><strong>AutoFit 锁定防折行</strong></div>
+                          <div><span>标题防护</span><strong>AutoFit 单行锁定</strong></div>
                         </div>
+                      </div>
+                    </div>
+
+                    <!-- SCREEN 6: AUTHOR SIGNATURE & PERMISSIONS HUB -->
+                    <div class="app-screen" data-screen-panel="about">
+                      <div class="m3-topbar">
+                        <div>
+                          <div class="m3-screen-title">设置与高阶权限</div>
+                          <div class="m3-caption">NCNantigravity v0.2.71 (73)</div>
+                        </div>
+                      </div>
+
+                      <div class="author-app-card">
+                        <div class="author-app-glow"></div>
+                        <div class="author-app-top">
+                          <span class="orb-badge orb-sm"><span class="orb-core"></span><span class="orb-spark"></span></span>
+                          <div>
+                            <div class="author-app-kicker">CREATOR &amp; DESIGN</div>
+                            <div class="author-app-name">郑壹鸣 · 开发设计</div>
+                          </div>
+                        </div>
+                        <div class="author-app-desc">以原生工程美学与全栈 AI 自由度，重新定义移动端的开发体验。</div>
+                      </div>
+
+                      <div class="m3-surface-card">
+                        <div class="m3-label-strong">高阶能力权限矩阵</div>
+                        <div class="perm-row"><span>全文件存储 (/sdcard)</span><span class="m3-tag-green">已授权</span></div>
+                        <div class="perm-row"><span>无障碍自动化服务</span><span class="m3-tag-green">运行中</span></div>
+                        <div class="perm-row"><span>悬浮窗与后台保活</span><span class="m3-tag-green">已开启</span></div>
+                        <div class="perm-row"><span>第三方自主执行模式</span><span class="m3-tag-blue">高阶武装</span></div>
                       </div>
                     </div>
                   </div>
                 </div>
 
-                <!-- Bottom Material 3 NavigationBar (hidden in fold/tablet mode!) -->
+                <!-- Bottom Material 3 NavigationBar -->
                 <div class="phone-bottombar" aria-label="移动端底部导航">
                   <button class="pb-item active" data-goto="home"><span class="pb-pill">⌂</span><em>首页</em></button>
                   <button class="pb-item" data-goto="agent"><span class="pb-pill">✦</span><em>智能体</em></button>
-                  <button class="pb-item" data-goto="ssh"><span class="pb-pill">⌘</span><em>工作区</em></button>
+                  <button class="pb-item" data-goto="ssh"><span class="pb-pill">⌘</span><em>SSH</em></button>
                   <button class="pb-item" data-goto="store"><span class="pb-pill">◈</span><em>商店</em></button>
+                  <button class="pb-item" data-goto="about"><span class="pb-pill">⚙</span><em>设置</em></button>
                 </div>
               </div>
             </div>
@@ -544,119 +569,335 @@
       </div>
     </section>
 
-    <!-- BENTO CAPABILITIES SECTION -->
+    <!-- ====================================================================
+         4. INTERACTIVE FULL-STACK ARCHITECTURE TOPOLOGY MAP
+         ==================================================================== -->
+    <section class="architecture section" id="architecture">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">SYSTEM ARCHITECTURE TOPOLOGY</span>
+          <h2 class="section-title">全栈原生架构：<span class="gradient-text">一眼看透每一条数据流</span></h2>
+          <p class="section-desc">点击下方架构节点，实时点亮对应数据链路并查看 NCNantigravity 的底层工程实现细节。</p>
+        </div>
+
+        <div class="arch-wrapper reveal">
+          <div class="arch-stage">
+            <!-- Animated SVG Energy Circuits -->
+            <svg class="arch-lines" viewBox="0 0 900 320" preserveAspectRatio="none" aria-hidden="true">
+              <defs>
+                <linearGradient id="beamGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+                  <stop offset="0%" stop-color="#4285F4"/>
+                  <stop offset="50%" stop-color="#818CF8"/>
+                  <stop offset="100%" stop-color="#34D399"/>
+                </linearGradient>
+              </defs>
+              <path class="circuit-path" data-link="ui-engine" d="M 190 160 C 280 160, 290 160, 370 160" />
+              <path class="circuit-path" data-link="engine-proot" d="M 530 140 C 610 140, 620 62, 700 62" />
+              <path class="circuit-path" data-link="engine-ssh" d="M 530 160 C 610 160, 620 160, 700 160" />
+              <path class="circuit-path" data-link="engine-a11y" d="M 530 180 C 610 180, 620 258, 700 258" />
+            </svg>
+
+            <div class="arch-col">
+              <button type="button" class="arch-node active" data-arch="ui">
+                <span class="an-badge">UI LAYER</span>
+                <strong>Compose M3 Expressive</strong>
+                <small>AutoFit · NavigationRail · 120Hz</small>
+              </button>
+            </div>
+
+            <div class="arch-col">
+              <button type="button" class="arch-node core" data-arch="engine">
+                <span class="an-badge">CORE BRAIN</span>
+                <strong>双引擎智能体中枢</strong>
+                <small>Gemini ACP ⇄ External SSE + 10 Tools</small>
+              </button>
+            </div>
+
+            <div class="arch-col arch-col-stack">
+              <button type="button" class="arch-node" data-arch="proot">
+                <span class="an-badge">RUNTIME</span>
+                <strong>Ubuntu 24.04 PRoot</strong>
+                <small>免 Root ARM64 · Node / Git / agy</small>
+              </button>
+              <button type="button" class="arch-node" data-arch="ssh">
+                <span class="an-badge">REMOTE</span>
+                <strong>SSH / SFTP / 端口转发</strong>
+                <small>自动重连 · RSA-2048 · 动态 PTY</small>
+              </button>
+              <button type="button" class="arch-node" data-arch="a11y">
+                <span class="an-badge">SYSTEM</span>
+                <strong>无障碍自动化 &amp; Skill 挂载</strong>
+                <small>控件树解析 · 密码风控拦截</small>
+              </button>
+            </div>
+          </div>
+
+          <!-- Dynamic Inspector Panel -->
+          <div class="arch-inspector" id="archInspector">
+            <div class="ai-header">
+              <span class="ai-kicker" id="aiKicker">UI LAYER · ADAPTIVE ENGINE</span>
+              <span class="ai-file" id="aiFile">AdaptiveLayout.kt · AntigravityApp.kt</span>
+            </div>
+            <h3 id="aiTitle">Jetpack Compose Material 3 Expressive 全形态自适应界面层</h3>
+            <p id="aiDesc">内置自研 <code>AutoFitSingleLineText</code> 与 <code>rememberAdaptiveScreen()</code>，动态监测屏幕有效宽度、系统 <code>fontScale</code> 与挖孔安全区 <code>WindowInsets.safeDrawing</code>；在折叠外屏 (&lt;340dp) 精准缩字与精简胶囊，在横屏与展开态折叠屏自动无缝切换为侧边 <code>NavigationRail</code>。</p>
+            <div class="ai-specs" id="aiSpecs">
+              <span>Kotlin 2.0.20 + Compose</span>
+              <span>Material 3 Expressive 弹簧曲线</span>
+              <span>R8 混淆压缩 + 官方签名</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         5. 3D HOLOGRAPHIC BENTO CAPABILITIES WITH LIVE MICRO-VISUALS
+         ==================================================================== -->
     <section class="capabilities section" id="capabilities">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">ENGINEERED FOR MOBILE VELOCITY</span>
-          <h2 class="section-title">每一个细节，都按<span class="gradient-text">桌面级工程标准</span>打磨</h2>
-          <p class="section-desc">从底层 PRoot 运行时、SSH 协议栈到 Jetpack Compose 弹簧动效，全栈原生构建。</p>
+          <span class="section-kicker">FLAGSHIP ENGINEERING</span>
+          <h2 class="section-title">每一块拼图，都追求<span class="gradient-text">极致克制与狂野性能</span></h2>
+          <p class="section-desc">移动光标感受卡片的全息 3D 视差倾斜、双层光晕与实时动态微组件。</p>
         </div>
 
         <div class="bento-grid">
-          <article class="bento-card bento-span-2 spotlight reveal">
-            <div class="bento-icon blue">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="4" width="18" height="16" rx="3"/><path d="m8 10 3 2-3 2"/><line x1="13" y1="14" x2="16" y2="14"/></svg>
+          <article class="bento-card bento-span-2 tilt-card spotlight reveal">
+            <div class="card-border-beam"></div>
+            <div class="bento-top">
+              <div class="bento-icon blue">⌘</div>
+              <span class="bento-tag">PROOT ARM64</span>
             </div>
-            <div class="bento-tag">PRoot Userland</div>
-            <h3>免 Root 本机 Ubuntu 24.04 ARM64</h3>
-            <p>内置完整 Linux 用户态环境，开箱即用 Node.js、Git、npm 与 Bash。无需解锁 Bootloader，并与 Android `/sdcard` 共享存储无缝打通。</p>
+            <h3>免 Root 本机 Ubuntu 24.04 完整开发栈</h3>
+            <p>借助 PRoot 在应用沙箱内运行真实 Ubuntu 24.04 ARM64 用户态，原生支持 Node.js、npm、Git、Bash 与官方 <code>agy</code> CLI，并与 <code>/sdcard</code> 手机存储无缝互通。</p>
+            <div class="micro-viz viz-bars" aria-hidden="true">
+              <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+            </div>
             <div class="bento-pills">
-              <span>Node.js LTS</span>
-              <span>Git 完整工作流</span>
-              <span>动态 PTY 终端</span>
-              <span>官方 agy CLI</span>
+              <span>零 Root 门槛</span><span>targetSdk 28 深度适配</span><span>内置 Git / Node</span>
             </div>
           </article>
 
-          <article class="bento-card spotlight reveal" data-delay="80">
-            <div class="bento-icon indigo">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2a4 4 0 0 1 4 4v2a4 4 0 0 1-8 0V6a4 4 0 0 1 4-4Z"/><path d="M6 10v2a6 6 0 0 0 12 0v-2"/><path d="M12 18v4"/></svg>
+          <article class="bento-card tilt-card spotlight reveal" data-delay="80">
+            <div class="card-border-beam"></div>
+            <div class="bento-top">
+              <div class="bento-icon indigo">✦</div>
+              <span class="bento-tag">CHAIN OF THOUGHT</span>
             </div>
-            <div class="bento-tag">Dual Engine</div>
-            <h3>实况思考链与 10 大工具</h3>
-            <p>实时 SSE 流式展示推理过程、耗时统计与文件红绿 Diff，官方 Gemini ACP 与第三方大模型统一享有文件读写、搜索、网络与命令执行能力。</p>
+            <h3>实况思考链与代码 Diff 可视化</h3>
+            <p>流式呈现推理思考过程、工具耗时与精准红绿代码 Diff，拒绝黑盒等待，像桌面 IDE 一样清晰掌控每一次文件改动。</p>
+            <div class="micro-diff-bars" aria-hidden="true">
+              <div class="mdb add" style="width:76%">+18 lines added</div>
+              <div class="mdb del" style="width:34%">-4 removed</div>
+            </div>
           </article>
 
-          <article class="bento-card spotlight reveal" data-delay="120">
-            <div class="bento-icon cyan">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M6 8h.01M10 8h.01"/><path d="M2 12h20"/><path d="M7 16h10"/></svg>
+          <article class="bento-card tilt-card spotlight reveal" data-delay="120">
+            <div class="card-border-beam"></div>
+            <div class="bento-top">
+              <div class="bento-icon cyan">🛰️</div>
+              <span class="bento-tag">SSH SUITE</span>
             </div>
-            <div class="bento-tag">SSH Workstation</div>
-            <h3>企业级 SSH 与端口转发</h3>
-            <p>支持断线自动重连、非 22 端口独立指纹校验、本机生成 RSA-2048 密钥对、远端 `~` 路径自动展开与 SFTP 浏览，一键转发远端服务至内置浏览器预览。</p>
+            <h3>断线重连 · 密钥生成 · 端口转发</h3>
+            <p>透明断线自动重连、非 22 端口独立指纹、本机一键生成 RSA-2048 密钥对、远端 <code>~</code> 自动展开与 SFTP 递归管理，转发远端服务直达内置预览。</p>
+            <div class="micro-ping" aria-hidden="true">
+              <span class="mp-dot"></span><span>SSH KEEP-ALIVE · 18ms · AUTO-RECONNECT</span>
+            </div>
           </article>
 
-          <article class="bento-card spotlight reveal" data-delay="160">
-            <div class="bento-icon green">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="2" width="16" height="20" rx="3"/><line x1="12" y1="18" x2="12.01" y2="18"/></svg>
+          <article class="bento-card tilt-card spotlight reveal" data-delay="160">
+            <div class="card-border-beam"></div>
+            <div class="bento-top">
+              <div class="bento-icon green">📱</div>
+              <span class="bento-tag">ADAPTIVE LAYOUT</span>
             </div>
-            <div class="bento-tag">Adaptive UI</div>
-            <h3>全形态异形屏与大字号适配</h3>
-            <p>自研 <code>AutoFitSingleLineText</code> 与 <code>safeDrawing</code> 挖孔避让，覆盖 320dp 折叠外屏、大字号缩放、分屏矮横屏与折叠展开态平板，绝不折行错位。</p>
+            <h3>全形态异形屏与大字号防折行</h3>
+            <p>告别小屏文字截断与末尾单字换行！完整适配折叠屏内外双屏、挖孔刘海、分屏矮横屏与系统超大字号缩放。</p>
+            <div class="micro-screens" aria-hidden="true">
+              <span class="ms-1">320dp</span>
+              <span class="ms-2">390dp</span>
+              <span class="ms-3">680dp</span>
+            </div>
           </article>
 
-          <article class="bento-card bento-span-2 spotlight reveal" data-delay="200">
-            <div class="bento-icon violet">
-              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="5" r="2"/><path d="m5 9 7 2 7-2"/><path d="M12 11v9"/><path d="m8 20 4-6 4 6"/></svg>
+          <article class="bento-card bento-span-2 tilt-card spotlight reveal" data-delay="200">
+            <div class="card-border-beam"></div>
+            <div class="bento-top">
+              <div class="bento-icon violet">⚡</div>
+              <span class="bento-tag">ACCESSIBILITY × SKILL STORE</span>
             </div>
-            <div class="bento-tag">Accessibility &amp; Skills</div>
             <h3>无障碍跨应用自动化 × 双引擎 Skill 商店</h3>
-            <p>通过 <code>accessibility_inspect</code> 与 <code>accessibility_action</code> 赋能智能体跨应用理解界面与执行自动化任务，内置严格密码与敏感风控拦截；支持在插件商店一键启用或自建 <code>SKILL.md</code> 工作流。</p>
+            <p>通过 <code>accessibility_inspect</code> 与 <code>accessibility_action</code> 赋予第三方大模型理解屏幕控件树与跨应用执行任务的能力（内置严格密码与验证码安全拦截护栏）；在插件商店一键启用或自建 <code>SKILL.md</code>，官方 CLI 与外部模型原生共享。</p>
             <div class="bento-pills">
-              <span>跨应用控件树解析</span>
-              <span>安全风控护栏</span>
-              <span>SKILL.md 自建挂载</span>
-              <span>DSH 插件市场</span>
+              <span>跨应用控件树解析</span><span>密码/验证自动拦截</span><span>自建 SKILL.md</span><span>DSH 市场桥接</span>
             </div>
           </article>
         </div>
       </div>
     </section>
 
-    <!-- INTERACTIVE TERMINAL PLAYGROUND -->
+    <!-- ====================================================================
+         6. LIVE INTERACTIVE COMMAND PLAYGROUND (PRESETS + FREE TYPING!)
+         ==================================================================== -->
     <section class="playground section" id="playground">
       <div class="container">
         <div class="section-head reveal">
-          <span class="section-kicker">LIVE COMMAND PREVIEW</span>
-          <h2 class="section-title">一触即发的<span class="gradient-text">掌上命令行体验</span></h2>
-          <p class="section-desc">点击下方指令胶囊，查看 NCNantigravity 在本机 Ubuntu 运行时与远程 SSH 主机上的真实工作流输出。</p>
+          <span class="section-kicker">INTERACTIVE SHELL PLAYGROUND</span>
+          <h2 class="section-title">实机命令行体验：<span class="gradient-text">点一点，也可以直接敲</span></h2>
+          <p class="section-desc">点击下方快捷指令，或直接在底部输入 <code>help</code>、<code>neofetch</code>、<code>agy usage</code>、<code>ssh status</code>、<code>skills</code>、<code>sha256</code>、<code>author</code> 亲自体验！</p>
         </div>
 
         <div class="terminal-window reveal" data-delay="100">
           <div class="terminal-chrome">
             <div class="chrome-dots">
-              <span class="dot red"></span>
-              <span class="dot yellow"></span>
-              <span class="dot green"></span>
+              <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
             </div>
-            <div class="chrome-title">NCNantigravity Terminal · Ubuntu 24.04 ARM64 &amp; SSH PTY</div>
-            <div class="chrome-status"><span class="live-dot"></span>CONNECTED</div>
+            <div class="chrome-title">NCNantigravity Shell · Ubuntu 24.04 ARM64 &amp; SSH PTY</div>
+            <div class="chrome-status"><span class="live-dot"></span>INTERACTIVE</div>
           </div>
 
           <div class="terminal-presets" id="termPresets">
-            <button type="button" class="preset-btn active" data-cmd="usage">agy usage --json</button>
+            <button type="button" class="preset-btn active" data-cmd="neofetch">neofetch</button>
+            <button type="button" class="preset-btn" data-cmd="usage">agy usage --json</button>
             <button type="button" class="preset-btn" data-cmd="ssh">ssh forward :5173</button>
             <button type="button" class="preset-btn" data-cmd="skills">skill list --active</button>
-            <button type="button" class="preset-btn" data-cmd="build">gradle :app:assembleRelease</button>
+            <button type="button" class="preset-btn" data-cmd="sha256">verify sha256</button>
           </div>
 
           <div class="terminal-screen" id="playgroundOutput" role="log" aria-live="polite"></div>
+
+          <form class="terminal-input-bar" id="playgroundForm">
+            <span class="t-prompt-lg">root@antigravity:~$</span>
+            <input type="text" id="playgroundInput" placeholder="输入命令并回车 (试试 help / neofetch / author / clear)…" autocomplete="off" />
+            <button type="submit" class="term-send-btn">执行 ↵</button>
+          </form>
         </div>
       </div>
     </section>
 
-    <!-- DOWNLOAD & VERIFICATION SECTION -->
+    <!-- ====================================================================
+         7. VERSION EVOLUTION TIMELINE (v0.2.68 -> v0.2.71)
+         ==================================================================== -->
+    <section class="timeline-section section" id="timeline">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">EVOLUTION &amp; CRAFT</span>
+          <h2 class="section-title">持续精进的<span class="gradient-text">版本演进轨迹</span></h2>
+          <p class="section-desc">每一次迭代都源自真机高频开发场景的深度打磨。</p>
+        </div>
+
+        <div class="timeline-list">
+          <article class="tl-item latest reveal">
+            <div class="tl-marker"></div>
+            <div class="tl-card spotlight">
+              <div class="tl-head">
+                <span class="tl-ver">v0.2.71 · Build 73</span>
+                <span class="m3-tag-green">当前最新版</span>
+              </div>
+              <h3>全形态异形屏自适应 × SSH 远程体验全链路打磨</h3>
+              <p>新增 <code>AutoFitSingleLineText</code> 根治窄屏与大字号标题换行；横屏/折叠屏展开自动切换 <code>NavigationRail</code>；SSH 全面支持断线自动重连、一键生成 RSA-2048 密钥、本地端口转发预览、远端 <code>~</code> 路径展开与动态 PTY 尺寸同步。</p>
+            </div>
+          </article>
+
+          <article class="tl-item reveal" data-delay="80">
+            <div class="tl-marker"></div>
+            <div class="tl-card spotlight">
+              <div class="tl-head">
+                <span class="tl-ver">v0.2.70 · Build 72</span>
+                <span class="tl-badge">生态拓展</span>
+              </div>
+              <h3>DSH 插件市场接入 &amp; 后台常驻通知强化</h3>
+              <p>整合 DSH 插件商店 <code>format-1</code> 索引与沙箱内 npm 安装流程，升级锁屏可见的常驻任务进度通知与高优先级审批提醒。</p>
+            </div>
+          </article>
+
+          <article class="tl-item reveal" data-delay="140">
+            <div class="tl-marker"></div>
+            <div class="tl-card spotlight">
+              <div class="tl-head">
+                <span class="tl-ver">v0.2.69 · Build 71</span>
+                <span class="tl-badge">高阶自动化</span>
+              </div>
+              <h3>无障碍跨应用自动化引擎 &amp; 第三方全盘工具权限</h3>
+              <p>引入 <code>AntigravityAccessibilityService</code> 与专属自动化控制台，支持屏幕控件树扫描、手势执行与密码风控拦截；第三方大模型全面开放 <code>/sdcard</code> 读写与 10 大自主工具。</p>
+            </div>
+          </article>
+
+          <article class="tl-item reveal" data-delay="200">
+            <div class="tl-marker"></div>
+            <div class="tl-card spotlight">
+              <div class="tl-head">
+                <span class="tl-ver">v0.2.68 · Build 70</span>
+                <span class="tl-badge">架构焕新</span>
+              </div>
+              <h3>实况思考链、双引擎 Skill 商店与郑壹鸣专属设计</h3>
+              <p>重构 <code>UsageParser</code> 实时配额面板，上线 SSE 流式思考链 + 红绿 Diff 可视化、双引擎插件与 Skill 商店及作者签名设计卡片。</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         8. FAQ ACCORDION
+         ==================================================================== -->
+    <section class="faq-section section" id="faq">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="section-kicker">FREQUENTLY ASKED</span>
+          <h2 class="section-title">常见问题解答</h2>
+        </div>
+
+        <div class="faq-list reveal">
+          <div class="faq-item open">
+            <button type="button" class="faq-q" aria-expanded="true">
+              <span>手机没有 Root，真的可以运行 Ubuntu 24.04 与 Node.js / Git 吗？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a"><p>可以。NCNantigravity 采用用户态 PRoot 技术在应用私有空间内运行完整的 Ubuntu 24.04 ARM64 rootfs（为此特意保持 <code>targetSdk = 28</code> 兼容策略），无需解锁 Bootloader，也不需要任何 Root 权限。</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>安装新版 v0.2.71 时可以直接覆盖旧版本吗？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a"><p>完全可以。正式版统一使用同一把官方发布签名证书（SHA-256 <code>ad1896a8...598ba1</code>），下载后直接覆盖安装即可无缝升级，你保存的 SSH 主机、模型配置、Skill 与对话记录都会完整保留。</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>支持哪些 AI 模型？没有官方配额能用第三方 API 吗？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a"><p>双引擎原生支持！既可以直接登录使用 Google Gemini 官方 CLI (ACP)，也可以自由接入 DeepSeek、Claude、OpenAI 或任意 OpenAI 兼容中转接口，同样享受实时思考链、代码 Diff、10 大工具调用与 Skill 商店。</p></div>
+          </div>
+
+          <div class="faq-item">
+            <button type="button" class="faq-q" aria-expanded="false">
+              <span>开启无障碍自动化功能安全吗？会不会误触密码或验证码？</span>
+              <span class="faq-plus">+</span>
+            </button>
+            <div class="faq-a"><p>安全第一。无障碍服务默认关闭且完全由用户主动在系统设置中授权；服务底层内置严格安全护栏，检测到密码输入框、系统支付或验证码/风控验证界面时会自动拦截，绝不绕过安全机制。</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ====================================================================
+         9. FLAGSHIP DOWNLOAD VAULT (BAIDU NETDISK + SHA-256)
+         ==================================================================== -->
     <section class="download section" id="download">
       <div class="container">
         <div class="download-card reveal">
+          <div class="download-beam" aria-hidden="true"></div>
           <div class="download-glow" aria-hidden="true"></div>
 
           <div class="download-left">
-            <span class="section-kicker">OFFICIAL RELEASE</span>
-            <h2 class="download-title">立即安装 NCNantigravity</h2>
+            <span class="section-kicker">OFFICIAL SIGNED RELEASE</span>
+            <h2 class="download-title">立即获取 NCNantigravity</h2>
             <p class="download-sub">
-              最新正式签名版本 <strong>v0.2.71 (Build 73)</strong>，支持直接覆盖旧版本升级，零数据丢失。点击下方按钮直达百度网盘高速下载通道。
+              最新正式签名版本 <strong>v0.2.71 (Build 73)</strong>，点击下方按钮直达百度网盘高速下载通道，同时自动为你复制提取码 <code>12q9</code>。
             </p>
 
             <div class="download-specs">
@@ -667,7 +908,7 @@
             </div>
 
             <div class="download-actions">
-              <a class="btn btn-primary btn-xl download-trigger magnetic" href="https://pan.baidu.com/s/16JRCOHpzdLuCRM0s9eQgWQ?pwd=12q9" target="_blank" rel="noopener noreferrer">
+              <a class="btn btn-primary btn-glow btn-xl download-trigger magnetic" href="https://pan.baidu.com/s/16JRCOHpzdLuCRM0s9eQgWQ?pwd=12q9" target="_blank" rel="noopener noreferrer">
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
                   <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/>
                   <polyline points="7 10 12 15 17 10"/>
@@ -687,7 +928,7 @@
           <div class="download-right">
             <div class="verify-box">
               <div class="verify-head">
-                <span class="verify-badge">✓ 官方签名校验</span>
+                <span class="verify-badge">✓ 官方数字签名校验</span>
                 <span class="verify-ver">v0.2.71</span>
               </div>
               <div class="verify-row">
@@ -703,11 +944,10 @@
               <code class="v-hash">ad1896a8cf42ce282a650e110f63801b9878ae450431196093915a1c3b598ba1</code>
 
               <div class="verify-changelog">
-                <div class="v-key" style="margin-bottom:6px">v0.2.71 核心更新</div>
+                <div class="v-key" style="margin-bottom:6px">百度网盘直连说明</div>
                 <ul>
-                  <li>新增 <code>AutoFitSingleLineText</code> 与全形态折叠屏/挖孔屏自适应</li>
-                  <li>SSH 断线自动重连、一键生成 RSA-2048 密钥与端口转发预览</li>
-                  <li>远端 <code>~</code> 路径展开与动态 PTY 终端尺寸同步</li>
+                  <li>点击「打开百度网盘下载 APK」即刻跳转并自动复制提取码 <code>12q9</code></li>
+                  <li>手机端可直接唤起百度网盘 App 获取安装包覆盖安装</li>
                 </ul>
               </div>
             </div>
@@ -717,7 +957,9 @@
     </section>
   </main>
 
-  <!-- BESPOKE SIGNATURE FOOTER -->
+  <!-- ======================================================================
+       HOLOGRAPHIC SIGNATURE FOOTER
+       ====================================================================== -->
   <footer class="site-footer">
     <div class="container footer-inner">
       <div class="signature-card">
@@ -726,25 +968,28 @@
           <span class="orb-spark"></span>
         </span>
         <div>
-          <div class="sig-eyebrow">CRAFTED WITH PRECISION</div>
+          <div class="sig-eyebrow">DESIGNED &amp; ENGINEERED BY</div>
           <div class="sig-author">郑壹鸣 · 开发设计</div>
         </div>
       </div>
 
       <div class="footer-links">
-        <a href="#studio">交互演示</a>
+        <a href="#studio">真机交互</a>
+        <a href="#architecture">系统架构</a>
         <a href="#capabilities">核心能力</a>
-        <a href="https://github.com/NevercRyNow/ncnantigravity" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="#playground">命令行演练</a>
+        <a href="https://github.com/NevercRyNow/ncnantigravity" target="_blank" rel="noopener noreferrer">GitHub 仓库</a>
         <a class="download-trigger" href="https://pan.baidu.com/s/16JRCOHpzdLuCRM0s9eQgWQ?pwd=12q9" target="_blank" rel="noopener noreferrer">百度网盘下载 (12q9)</a>
       </div>
 
-      <p class="footer-copy">© 2026 NCNantigravity · Designed &amp; Engineered by 郑壹鸣. Built with Google Material 3 aesthetic.</p>
+      <p class="footer-copy">© 2026 NCNantigravity · Crafted by 郑壹鸣. Powered by WebGL GLSL &amp; Material 3 Expressive.</p>
     </div>
   </footer>
 
   <!-- Material 3 Snackbar Toast -->
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+  <script src="./webgl-stage.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>
