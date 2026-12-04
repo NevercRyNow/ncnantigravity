@@ -72,22 +72,20 @@
         vec2 q = vec2(fbm(warped * 1.4 + vec2(t, -t * 0.6)), fbm(warped * 1.4 + vec2(-t * 0.7, t * 0.8)));
         float f = fbm(warped * 1.8 + q * 1.65 + vec2(t * 0.4, 0.0));
 
-        // Google Gemini + DeepMind iridescent spectrum
+        // Pure minimalist Google Blue + Mist Silver tonal wash
         vec3 cBlue   = vec3(0.10, 0.45, 0.91);
-        vec3 cIndigo = vec3(0.38, 0.36, 0.95);
-        vec3 cCyan   = vec3(0.04, 0.68, 0.92);
-        vec3 cGreen  = vec3(0.16, 0.76, 0.48);
+        vec3 cMid    = vec3(0.26, 0.52, 0.96);
+        vec3 cMist   = vec3(0.54, 0.71, 0.97);
 
-        vec3 col = mix(cBlue, cIndigo, smoothstep(0.2, 0.75, q.x));
-        col = mix(col, cCyan, smoothstep(0.3, 0.85, q.y));
-        col = mix(col, cGreen, smoothstep(0.62, 0.95, f) * 0.45);
+        vec3 col = mix(cBlue, cMid, smoothstep(0.2, 0.75, q.x));
+        col = mix(col, cMist, smoothstep(0.35, 0.88, f) * 0.55);
 
-        // Soft cursor energy bloom
-        float cursorGlow = exp(-dist * 3.6) * 0.42;
-        col += vec3(0.32, 0.62, 1.0) * cursorGlow;
+        // Subtle cursor energy bloom
+        float cursorGlow = exp(-dist * 3.8) * 0.25;
+        col += vec3(0.26, 0.52, 0.96) * cursorGlow;
 
-        float mask = smoothstep(0.18, 0.88, f) * (0.48 + 0.52 * exp(-length(p) * 0.75));
-        float alpha = mix(mask * 0.20, mask * 0.36, u_dark) + cursorGlow * mix(0.14, 0.28, u_dark);
+        float mask = smoothstep(0.22, 0.88, f) * (0.45 + 0.55 * exp(-length(p) * 0.8));
+        float alpha = mix(mask * 0.14, mask * 0.24, u_dark) + cursorGlow * mix(0.08, 0.18, u_dark);
 
         // Subtle film grain to prevent gradient banding
         float grain = (hash(gl_FragCoord.xy + fract(u_time)) - 0.5) * 0.015;
@@ -182,7 +180,7 @@
         x: Math.cos(theta) * r,
         y,
         z: Math.sin(theta) * r,
-        hue: i % 3 === 0 ? "#60A5FA" : i % 3 === 1 ? "#818CF8" : "#34D399",
+        hue: i % 2 === 0 ? "#8AB4F8" : "#4285F4",
         size: 1.4 + (i % 4) * 0.45
       });
     }
